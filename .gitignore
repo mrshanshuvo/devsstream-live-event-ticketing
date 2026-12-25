@@ -11,5 +11,8 @@ dist/
 coverage/
 .pytest_cache/
 *.log
+celerybeat-schedule
+celerybeat-schedule.*
+*.tsbuildinfo
 .DS_Store
 Thumbs.db

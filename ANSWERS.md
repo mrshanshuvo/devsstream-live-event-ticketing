@@ -86,15 +86,9 @@ One valid arrangement (where `X` = sold, `.` = free):
 Seat:   1  2  3  4  5  6  7  8  9 10 11 12
 State:  .  .  X  .  .  X  .  .  X  .  .  X
 ```
-Wait — check seat 12: seat 11 is free and would not be lonely. Every remaining free pair must be of size **2** (`..`):
-```text
-Seat:   1  2  3  4  5  6  7  8  9 10 11 12
-State:  .  .  X  .  .  X  .  .  X  .  .  .
-```
-With **`X = {3, 6, 9}`**, you still have `11` open (taking `11` leaves `10` lonely, taking `12` leaves `10,11` ok). In fact, taking **`{3, 6, 9, 12}`** blocks **every** remaining free seat:
-- Free pairs are `(1,2)`, `(4,5)`, `(7,8)`, `(10,11)`.
-- Buying any single seat inside a pair of 2 immediately leaves the other seat isolated against a sold seat or a wall!
-- **Why fewer than 4 is impossible:** every sold seat can sit between at most 2 free blocks, and each block can be blocked from single-seat booking only when its length is **≤ 2** (a block of length 3 like `. . .` allows buying the middle seat or an edge depending on neighbors; specifically, picking the middle seat leaves two lonely seats—wait, picking an edge leaves 2, which IS allowed!). Formally, partitioning 12 seats into `k` sold seats + `(k+1)` gaps of size `≤ 2` requires `12 − k ≤ 2(k+1)` → `10 ≤ 3k` → `k ≥ 4` (ceiling of `10/3`). Therefore **4** is the exact mathematical minimum.
+With **`X = {3, 6, 9, 12}`**, every remaining free block is a pair of size 2: `(1,2)`, `(4,5)`, `(7,8)`, `(10,11)`.
+- Buying any single seat inside a pair of 2 immediately leaves the other seat isolated against a sold seat or a wall, so no single seat can be booked any more.
+- **Why fewer than 4 is impossible:** partitioning 12 seats into `k` sold seats and `k + 1` free gaps, each of size `≤ 2` (so no single seat can be taken without isolating a neighbor), requires `12 − k ≤ 2(k + 1)` → `10 ≤ 3k` → `k ≥ 4` (ceiling of `10 / 3`). Therefore **4** is the exact minimum.
 
 ---
 

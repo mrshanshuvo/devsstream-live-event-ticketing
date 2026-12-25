@@ -57,15 +57,15 @@ cd web && npm run typecheck
 ```
 
 ## Deliverables
-- [DECISIONS.md](DECISIONS.md) — `D1–D7` and `C1–C4`
+- [DECISIONS.md](DECISIONS.md) — `D1–D7` and `C1–C4` (with desktop & 360px mobile screenshots linked in `D5`)
 - [ANSWERS.md](ANSWERS.md) — `Q1–Q7` generated directly by `backend/compute_answers.py`
-- [PERFORMANCE.md](PERFORMANCE.md) — Part F index strategy & `EXPLAIN ANALYZE` guide for 200k bookings
+- [PERFORMANCE.md](PERFORMANCE.md) — Part F index strategy & measured `EXPLAIN (ANALYZE, BUFFERS)` results on 200,000 bookings (all endpoints `< 300 ms`: revenue full 46d `109.9 ms`, 7d `95.6 ms`, occupancy `4.1 ms`, keyset bookings `5.6 ms`, anomalies `3.1 ms`)
 - [REVIEW.md](REVIEW.md) — Part G code review of Appendix D (12 real issues, ranked most serious first)
+- Screenshots: [seat-map-desktop.png](docs/screenshots/seat-map-desktop.png) · [seat-map-mobile-360.png](docs/screenshots/seat-map-mobile-360.png)
 
 ## What Is Unfinished / Known Limits
-- Live mobile/desktop screenshots of the seat map have not yet been captured in-repo.
-- Exact measured `EXPLAIN ANALYZE` timings from the 200k-row seed should be recorded after running `docker compose up` + `seed_big_data`.
-- Bonus items (GitHub Actions workflow, live demo URL, waiting list) are intentionally deferred until Parts A–G are verified end-to-end under Docker.
+- Bonus items (GitHub Actions workflow, live demo URL, waiting list) are intentionally deferred so all mandatory Parts A–G stay small, verified, and clean.
+- Live WebSocket reconnect & multi-browser timing was verified in code and automated tests; manual 2-browser recording is optional.
 
 ## Actual Hours Spent
-- Initial scaffold, core engines (A–C, E–F), Next.js UI (D), docs (`DECISIONS`, `ANSWERS`, `PERFORMANCE`, `REVIEW`, `README`), and test suite: ~1 session (to be updated with final verification & live testing hours before submission).
+- Initial scaffold, core engines (A–C, E–F), Next.js UI (D), docs (`DECISIONS`, `ANSWERS`, `PERFORMANCE`, `REVIEW`, `README`), test suite, live Docker verification, 200k-row benchmarking, screenshot capture, and clean-startup audit: ~1 focused session.

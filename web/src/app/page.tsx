@@ -350,8 +350,8 @@ export default function SeatMapPage() {
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="min-w-0 space-y-4 lg:col-span-2">
           <div className="rounded-lg bg-slate-900 py-2 text-center text-xs font-bold tracking-widest text-white">
             STAGE
           </div>
@@ -360,12 +360,12 @@ export default function SeatMapPage() {
             const rows = grouped.get(sec.name);
             if (!rows) return null;
             return (
-              <section key={sec.name} className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+              <section key={sec.name} className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
                 <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2">
                   <h2 className="text-sm font-bold text-slate-900">{sec.name}</h2>
                   <span className="text-xs font-semibold text-slate-700">BDT {formatBdt(sec.price_poisha)}</span>
                 </div>
-                <div className="space-y-2 overflow-x-auto pb-1">
+                <div className="max-w-full space-y-2 overflow-x-auto pb-1">
                   {Array.from(rows.entries()).map(([rowName, rseats]) => (
                     <div key={rowName} className="flex items-center gap-1.5">
                       <span className="w-6 shrink-0 text-xs font-bold text-slate-700">{rowName}</span>
