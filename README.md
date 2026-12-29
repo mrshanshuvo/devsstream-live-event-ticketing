@@ -1,6 +1,9 @@
-# Live Event Ticketing Platform — DevsStream Technical Assessment
+# Live Event Ticketing Platform
 
-Full-stack ticketing platform built with **Django 5 + DRF + PostgreSQL 16 + Redis 7 + Celery + Django Channels (WebSockets)** and **Next.js 15 (App Router) + TypeScript (strict) + Tailwind CSS**.
+Full-stack ticketing platform built with **Django 5.1 + DRF + PostgreSQL 16 + Redis 7 + Celery + Django Channels (WebSockets)** and **Next.js 15 (App Router) + TypeScript (strict) + Tailwind CSS**.
+
+- **Ownership:** Independent technical assessment project by [Shahid Hasan Shovu](https://github.com/mrshanshuvo).
+- **CI:** GitHub Actions (`.github/workflows/ci.yml`) runs `compute_answers.py`, `pytest ticketing/tests/` against PostgreSQL 16 & Redis 7 services, plus Next.js `typecheck` and production `build`.
 
 ## Quick Start (`docker compose up`)
 
@@ -64,7 +67,7 @@ cd web && npm run typecheck
 - Screenshots: [seat-map-desktop.png](docs/screenshots/seat-map-desktop.png) · [seat-map-mobile-360.png](docs/screenshots/seat-map-mobile-360.png)
 
 ## What Is Unfinished / Known Limits
-- Bonus items (GitHub Actions workflow, live demo URL, waiting list) are intentionally deferred so all mandatory Parts A–G stay small, verified, and clean.
+- Live demo hosting and waiting-list notifications are intentionally deferred so all core Parts A–G remain compact, verified, and self-contained.
 - Live WebSocket reconnect & multi-browser timing was verified in code and automated tests; manual 2-browser recording is optional.
 
 ## Actual Hours Spent
